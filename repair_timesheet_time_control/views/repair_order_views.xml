@@ -40,14 +40,24 @@
                     groups="hr_timesheet.group_hr_timesheet_user"
                 />
             </xpath>
-            <!-- Per-line controls, so a technician can pick an earlier stint
-                 back up without leaving the repair order. -->
+            <!-- The clock times a line was logged between, editable in the
+                 office, ahead of its duration. Clock In carries the date, so
+                 Date is hidden by default; the column toggle still shows it. -->
             <xpath
                 expr="//field[@name='timesheet_ids']/list/field[@name='date']"
-                position="after"
+                position="attributes"
             >
-                <field name="date_time" string="Started" optional="hide" />
+                <attribute name="optional">hide</attribute>
             </xpath>
+            <xpath
+                expr="//field[@name='timesheet_ids']/list/field[@name='unit_amount']"
+                position="before"
+            >
+                <field name="date_time" string="Clock In" />
+                <field name="date_time_end" string="Clock Out" />
+            </xpath>
+            <!-- Per-line controls, so a technician can pick an earlier stint
+                 back up without leaving the repair order. -->
             <xpath expr="//field[@name='timesheet_ids']/list" position="inside">
                 <field
                     name="show_time_control"
