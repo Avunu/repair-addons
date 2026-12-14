@@ -471,11 +471,11 @@
     "oca-repair": {
       "flake": false,
       "locked": {
-        "lastModified": 1791632800,
-        "narHash": "sha256-8x5giy71lh2oWlmzzCoS+le3Fa0xXaxq5fOzl9W5kk4=",
+        "lastModified": 1796288409,
+        "narHash": "sha256-LP8zQOZ519TU/LRidbfnXy0BXB1TdC2dTXJxhDUh7YU=",
         "owner": "OCA",
         "repo": "repair",
-        "rev": "ef1a4cb0907741a9cc44ed211326a45fad50da2d",
+        "rev": "4b9f3a53c8331dbd5a871d6866f985607d4bdbfe",
         "type": "github"
       },
       "original": {
