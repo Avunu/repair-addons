@@ -1,9 +1,10 @@
 # Copyright 2026 Avunu LLC (avu.nu)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from odoo import fields
+from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase, new_test_user
 
@@ -37,7 +38,7 @@ class TestRepairTimesheetTimeControl(TransactionCase):
             "stock.group_stock_user",
             company_id=cls.company.id,
         )
-        cls.env["hr.employee"].create(
+        cls.employee = cls.env["hr.employee"].create(
             {
                 "name": "Repair Tech",
                 "user_id": cls.technician.id,
@@ -55,16 +56,26 @@ class TestRepairTimesheetTimeControl(TransactionCase):
         """
         return self.repair.with_user(self.technician)
 
-    def _start_timer(self, repair):
-        """Run what the Start Timer button does, wizard included."""
+    def _wizard(self, repair):
+        """The Start Timer wizard, as it opens with its defaults."""
         action = repair.button_start_work()
         wizard_model = (
             self.env["hr.timesheet.switch"]
             .with_user(self.technician)
             .with_context(**action["context"])
         )
-        defaults = wizard_model.default_get(list(wizard_model._fields))
-        wizard = wizard_model.create(defaults)
+        return wizard_model, wizard_model.default_get(list(wizard_model._fields))
+
+    def _start_timer(self, repair, description="Brake job"):
+        """Run what the Start Timer button does, wizard included.
+
+        Nothing prefills the Description of a new line, so the technician types
+        it. A stint resumed from an earlier line already has one.
+        """
+        wizard_model, defaults = self._wizard(repair)
+        wizard = wizard_model.create(
+            {**defaults, "name": defaults.get("name") or description}
+        )
         wizard.action_switch()
         return defaults
 
@@ -77,10 +88,15 @@ class TestRepairTimesheetTimeControl(TransactionCase):
         """Make the elapsed time deterministic instead of "a few ms"."""
         line.date_time = fields.Datetime.now() - timedelta(hours=hours)
 
-    def test_start_prefills_project_and_description(self):
-        defaults = self._start_timer(self._repair())
+    def test_start_prefills_project_but_not_the_job(self):
+        """The job ID and vehicle are not prefixed to the Description."""
+        _wizard_model, defaults = self._wizard(self._repair())
         self.assertEqual(defaults["project_id"], self.project.id)
-        self.assertEqual(defaults["name"], self.repair.display_name)
+        self.assertFalse(defaults.get("name"), "no job ID in the Description")
+
+    def test_description_is_what_the_technician_typed(self):
+        self._start_timer(self._repair(), description="Front brake pads")
+        self.assertEqual(self._timesheets().name, "Front brake pads")
 
     def test_start_logs_a_running_line_on_the_repair_order(self):
         self._start_timer(self._repair())
@@ -138,3 +154,33 @@ class TestRepairTimesheetTimeControl(TransactionCase):
         )
         self._start_timer(self._repair())
         self.assertEqual(self.repair.with_user(other).show_time_control, "start")
+
+    def _clock_line(self, clock_in, hours=1.0):
+        """A stopped repair line that started at clock_in and ran for hours."""
+        return self.env["account.analytic.line"].create(
+            {
+                "name": "Brake job",
+                "project_id": self.project.id,
+                "employee_id": self.employee.id,
+                "repair_order_id": self.repair.id,
+                "product_uom_id": self.env.ref("uom.product_uom_hour").id,
+                "date_time": clock_in,
+                "unit_amount": hours,
+            }
+        )
+
+    def test_clock_out_sets_the_duration(self):
+        line = self._clock_line(datetime(2026, 12, 14, 8, 0))
+        line.date_time_end = datetime(2026, 12, 14, 10, 30)
+        self.assertAlmostEqual(line.unit_amount, 2.5, places=4)
+
+    def test_clock_out_keeps_the_whole_of_a_shift_over_a_day(self):
+        """timedelta.seconds would read 30 hours as 6."""
+        line = self._clock_line(datetime(2026, 12, 14, 8, 0))
+        line.date_time_end = datetime(2026, 12, 15, 14, 0)
+        self.assertAlmostEqual(line.unit_amount, 30, places=4)
+
+    def test_clock_out_before_clock_in_is_refused(self):
+        line = self._clock_line(datetime(2026, 12, 14, 8, 0))
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            line.date_time_end = datetime(2026, 12, 14, 7, 0)
