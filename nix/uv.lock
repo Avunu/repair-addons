@@ -1815,7 +1815,7 @@ wheels = [
 
 [[package]]
 name = "odoo-addon-repair-timesheet-time-control"
-version = "18.0.1.0.0.4"
+version = "18.0.1.0.0.5"
 source = { editable = "../repair_timesheet_time_control" }
 dependencies = [
     { name = "odoo" },
