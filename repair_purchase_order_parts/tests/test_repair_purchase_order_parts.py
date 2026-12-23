@@ -154,3 +154,60 @@ class TestRepairPurchaseOrderParts(TransactionCase):
         self.assertIn(self.purchase_order, self.repair._get_linked_purchase_orders())
         self.assertEqual(self.purchase_order.repair_count, 1)
         self.assertIn(self.repair, self.purchase_order._get_linked_repair_orders())
+
+    # -- the price, from the purchase order to the sale order -----------------
+
+    def _add_parts(self):
+        self.purchase_order.with_context(
+            repair_id=self.repair.id
+        ).action_select_for_repair()
+
+    def _part(self, product):
+        return self.repair.move_ids.filtered(lambda m: m.product_id == product)
+
+    def test_the_purchase_price_reaches_the_sale_order(self):
+        self.purchase_order.order_line[1].discount = 25.0
+        self._add_parts()
+        self.assertEqual(self._part(self.part_a).price_unit, 10.0)
+        self.assertEqual(self._part(self.part_b).price_unit, 30.0, "after discount")
+        self.repair.action_create_sale_order()
+        line = self._part(self.part_a).sale_line_id
+        self.assertEqual(line.price_unit, 10.0)
+        self._part(self.part_a).product_uom_qty = 5.0
+        self.assertEqual(line.product_uom_qty, 5.0)
+        self.assertEqual(line.price_unit, 10.0, "a new quantity keeps the price")
+
+    def test_parts_added_after_the_quotation_carry_their_price(self):
+        self.repair.action_create_sale_order()
+        self._add_parts()
+        self.assertEqual(self._part(self.part_b).sale_line_id.price_unit, 40.0)
+
+    def test_a_corrected_purchase_price_follows(self):
+        self._add_parts()
+        self.repair.action_create_sale_order()
+        self.purchase_order.order_line[0].price_unit = 12.5
+        self.assertEqual(self._part(self.part_a).price_unit, 12.5)
+        self.assertEqual(self._part(self.part_a).sale_line_id.price_unit, 12.5)
+
+    def test_a_price_set_on_the_repair_order_stays(self):
+        self._add_parts()
+        self.repair.action_create_sale_order()
+        self._part(self.part_a).price_unit = 19.0
+        self.assertEqual(self._part(self.part_a).sale_line_id.price_unit, 19.0)
+        self.purchase_order.order_line[0].price_unit = 12.5
+        self.assertEqual(self._part(self.part_a).price_unit, 19.0)
+
+    def test_a_warranty_repair_stays_free(self):
+        self.repair.under_warranty = True
+        self._add_parts()
+        self.repair.action_create_sale_order()
+        self.purchase_order.order_line[0].price_unit = 12.5
+        self.assertEqual(self._part(self.part_a).sale_line_id.price_unit, 0.0)
+
+    def test_a_locked_order_keeps_its_price(self):
+        self._add_parts()
+        self.repair.action_create_sale_order()
+        self.repair.sale_order_id.action_confirm()
+        self.repair.sale_order_id.action_lock()
+        self.purchase_order.order_line[0].price_unit = 12.5
+        self.assertEqual(self._part(self.part_a).sale_line_id.price_unit, 10.0)

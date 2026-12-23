@@ -110,6 +110,7 @@ class PurchaseOrder(models.Model):
                     "product_id": line.product_id.id,
                     "product_uom_qty": line.product_qty,
                     "product_uom": line.product_uom.id,
+                    "price_unit": line._repair_part_price(repair),
                     "location_id": repair.location_id.id,
                     "location_dest_id": repair.location_dest_id.id,
                     "company_id": repair.company_id.id,
