@@ -4,7 +4,7 @@
     "name": "Repair Timesheet Time Control",
     "summary": "Start/stop the work timer from a repair order, logging to the "
     "repair order's timesheets",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Inventory/Repair",
     "author": "Avunu LLC",
     "website": "https://github.com/Avunu/repair-addons",

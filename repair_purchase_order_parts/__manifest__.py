@@ -6,7 +6,7 @@
     "order in one click, so a repair order can be built before its parts "
     "are on hand - either direction, from the repair order or from the "
     "purchase order/receipt.",
-    "version": "18.0.2.0.0",
+    "version": "18.0.2.1.0",
     "category": "Inventory/Repair",
     "author": "Avunu LLC",
     "website": "https://github.com/Avunu/repair-addons",
