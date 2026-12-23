@@ -24,6 +24,13 @@ repair order's parts still have to be entered by hand.
   **Purchases** smart button and the purchase order's **Repair Orders** smart button
   connect the two documents either way, regardless of how the purchase order was
   created.
+- Each added part takes the **price** of its purchase order line, after discount, shown
+  as _Unit Price_ in the Parts tab. Its sale order line gets that price instead of the
+  product's sales price (a warranty repair's stays at no price). There is no markup:
+  `purchase.order.line._repair_part_price()` is where one goes. A price corrected later
+  on the purchase order, or typed in on the repair order, reaches the sale order line
+  until the order is locked, cancelled or invoiced. One typed in on the repair order is
+  no longer changed by the purchase order.
 - Re-selecting a purchase order already added to a repair order skips lines that are
   already linked, so it can't add the same part twice.
 

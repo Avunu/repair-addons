@@ -14,6 +14,20 @@
                     context="{'order_id': parent.id}"
                 />
             </button>
+            <!-- The part's price: the purchase order's, or typed in. It is the
+                 price its sale order line gets; at 0 the line gets the
+                 product's sales price. -->
+            <xpath
+                expr="//field[@name='move_ids']/list/field[@name='product_uom']"
+                position="after"
+            >
+                <field
+                    name="price_unit"
+                    string="Unit Price"
+                    optional="show"
+                    readonly="state in ('done', 'cancel')"
+                />
+            </xpath>
         </field>
     </record>
 </odoo>
