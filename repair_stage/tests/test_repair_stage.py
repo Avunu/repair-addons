@@ -263,7 +263,8 @@ class TestRepairStage(TransactionCase):
     def _stage_rule(self, stage, code):
         if "base.automation" not in self.env:
             self.skipTest("base_automation is not installed")
-        rule_form = Form(self.env["base.automation"])
+        automation = self.env["base.automation"]  # odools: noqa: OLS03001
+        rule_form = Form(automation)
         rule_form.name = f"On {stage.name}"
         rule_form.model_id = self.env["ir.model"]._get("repair.order")
         rule_form.trigger = "on_stage_set"
