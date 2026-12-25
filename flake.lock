@@ -463,11 +463,11 @@
     "oca-fleet": {
       "flake": false,
       "locked": {
-        "lastModified": 1796730381,
-        "narHash": "sha256-UZzai2leDLTO/Gz2ynfgXfqJaYUEcNLSGhhf1R6nXmg=",
+        "lastModified": 1797364042,
+        "narHash": "sha256-31zFq9fREq5ALh3lYtBcHqEIeNYSksMdDBSbwiHQ43o=",
         "owner": "OCA",
         "repo": "fleet",
-        "rev": "d8631c40f15f597ad1645e430062260d62af9b1d",
+        "rev": "292f5b006f4e3fa02a11cf8123c773f785574fee",
         "type": "github"
       },
       "original": {
