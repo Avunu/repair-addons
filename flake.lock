@@ -446,11 +446,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -463,11 +463,11 @@
     "oca-fleet": {
       "flake": false,
       "locked": {
-        "lastModified": 1796730381,
-        "narHash": "sha256-UZzai2leDLTO/Gz2ynfgXfqJaYUEcNLSGhhf1R6nXmg=",
+        "lastModified": 1797364042,
+        "narHash": "sha256-31zFq9fREq5ALh3lYtBcHqEIeNYSksMdDBSbwiHQ43o=",
         "owner": "OCA",
         "repo": "fleet",
-        "rev": "d8631c40f15f597ad1645e430062260d62af9b1d",
+        "rev": "292f5b006f4e3fa02a11cf8123c773f785574fee",
         "type": "github"
       },
       "original": {
@@ -514,11 +514,11 @@
     "ocb": {
       "flake": false,
       "locked": {
-        "lastModified": 1797765714,
-        "narHash": "sha256-L7uM1wu6xg4oZGxDtSErKJ2hWcP3leQPTGvb5vonwEk=",
+        "lastModified": 1798155053,
+        "narHash": "sha256-w1ql+QQOtVHpgzWi6kfDwtR3gSCUlr2EKucIUMGeIZ4=",
         "owner": "OCA",
         "repo": "OCB",
-        "rev": "6d83226b1d12eecd73867bbbf83747914a884978",
+        "rev": "6e00c05b517462d44fc74281a6534e386c2de785",
         "type": "github"
       },
       "original": {
