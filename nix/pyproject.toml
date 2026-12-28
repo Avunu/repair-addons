@@ -94,6 +94,7 @@ constraint-dependencies = ["setuptools<81"]
     "odoo-addon-project_purchase_link" = { path = "../.odoo-nix/modules/project/project_purchase_link" }
     "odoo-addon-project_reviewer" = { path = "../.odoo-nix/modules/project/project_reviewer" }
     "odoo-addon-project_role" = { path = "../.odoo-nix/modules/project/project_role" }
+    "odoo-addon-project_sale_link" = { path = "../.odoo-nix/modules/project/project_sale_link" }
     "odoo-addon-project_sequence" = { path = "../.odoo-nix/modules/project/project_sequence" }
     "odoo-addon-project_share" = { path = "../.odoo-nix/modules/project/project_share" }
     "odoo-addon-project_stage_extra_info" = { path = "../.odoo-nix/modules/project/project_stage_extra_info" }
