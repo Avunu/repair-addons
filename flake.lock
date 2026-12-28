@@ -480,11 +480,11 @@
     "oca-project": {
       "flake": false,
       "locked": {
-        "lastModified": 1797371227,
-        "narHash": "sha256-+VNu6+dR2/LjNOnY7nCz3fepGmGiv0xTFgc3WCLA17s=",
+        "lastModified": 1797764202,
+        "narHash": "sha256-UHJqFIbKEWzMg7PfFw6c62scy1K94JmOl4ZFivMZ50U=",
         "owner": "OCA",
         "repo": "project",
-        "rev": "e526f257367fdca63d945af75248bdcec17e483c",
+        "rev": "615477538ccb2f0412d9b32a81a3b65ce338c0e1",
         "type": "github"
       },
       "original": {
