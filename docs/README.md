@@ -12,38 +12,83 @@ parts taken from purchase orders. They are built and maintained by
 [Avunu LLC](https://avunu.net) and published for anyone to use. They extend Odoo's core
 `repair` module and the modules in [OCA/repair](https://github.com/OCA/repair).
 
-## Modules
-
-### Workflow and vehicles
-
-| Module                                                      | What it does                                                                                                                                                                                                                                                                                            | Licence           |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| [`repair_stage`](repair_stage.md)                           | Configurable kanban stages for repair orders, each tied to a core repair status, with drag-and-drop that runs the real status change (Confirm, Start Repair, End Repair); an open order can also be moved back to an earlier stage                                                                      | AGPL-3.0-or-later |
-| [`repair_fleet_vehicle`](repair_fleet_vehicle.md)           | Links a repair order to the customer's vehicle in Fleet: odometer reading logged to the vehicle's history on confirmation, a customer concern page, search by plate or VIN, a Repairs button on each vehicle, and the vehicle carried onto the quotation and invoice and printed on all three documents | AGPL-3.0-or-later |
-| [`repair_customer_reference`](repair_customer_reference.md) | Adds the sale order's Customer Reference (the customer's PO number) to the repair order, and copies it to the quotation created from the repair; a reference already on the quotation is never replaced                                                                                                 | AGPL-3.0-or-later |
-
 Installing `repair_fleet_vehicle` widens Fleet officers' access. Core Fleet limits them
 to the vehicles they drive, which suits company cars but not a shop's customer vehicles,
-so the module adds rules that let officers reach every vehicle, odometer reading and
+so the addon adds rules that let officers reach every vehicle, odometer reading and
 service log; their access rights and the multi-company rules still apply.
 
-### Services and time
-
 OCA `repair_service` adds service lines to repair orders so they can be added to the
-sale order, and OCA `repair_timesheet` links timesheet lines to a repair order. These
-modules build on them.
+sale order, and OCA `repair_timesheet` links timesheet lines to a repair order. The
+service and time addons here build on them.
 
-| Module                                                              | What it does                                                                                                                                                                                                                           | Licence           |
-| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| [`repair_order_template_service`](repair_order_template_service.md) | Lets OCA `repair_order_template` templates carry service lines as well as parts, so a template can pre-fill a diagnostic fee or book-time labour; installs itself when `repair_order_template` and `repair_service` are both installed | AGPL-3.0-or-later |
-| [`repair_service_so_sync`](repair_service_so_sync.md)               | Keeps service lines in step with the sale order after Create Quotation, as core Odoo does for parts: new services add a line, changes update it, and deleting one zeroes its line's quantity; installs itself with `repair_service`    | AGPL-3.0-or-later |
-| [`repair_timesheet_time_control`](repair_timesheet_time_control.md) | Starts and stops the work timer from the repair order itself, logging to its Timesheets tab against a project set once per company; joins `repair_timesheet` to the timer from OCA `project_timesheet_time_control`                    | AGPL-3.0-or-later |
+<!-- odoo-nix:begin addons -->
 
-### Parts
+<!-- prettier-ignore-start -->
 
-| Module                                                          | What it does                                                                                                                                                                                                                                                                                                                   | Licence           |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
-| [`repair_purchase_order_parts`](repair_purchase_order_parts.md) | Adds every part on a purchase order to an existing repair order in one click, from the repair order or from the purchase order or its receipt, so a repair order can be built before its parts are on hand; links the two through Odoo's own Purchases and Repair Orders smart buttons, however the purchase order was created | AGPL-3.0-or-later |
+## Addons
+
+### [Repair Customer Reference](repair_customer_reference.md)
+
+`repair_customer_reference`
+
+A sale order has a Customer Reference (`client_order_ref`), the customer's own PO
+number. This module gives the repair order the same field, so a repair tied to a
+customer PO can carry it from the start, and copies it to the quotation created from the
+repair.
+
+### [Repair Fleet Vehicle](repair_fleet_vehicle.md)
+
+`repair_fleet_vehicle`
+
+Links repair orders to customer vehicles for a mechanic / repair-shop workflow on Odoo
+18 Community.
+
+### [Repair Order Template Services](repair_order_template_service.md)
+
+`repair_order_template_service`
+
+Extends OCA `repair_order_template` so templates can carry **service lines** (from OCA
+`repair_service`) in addition to spare parts.
+
+### [Repair Purchase Order Parts](repair_purchase_order_parts.md)
+
+`repair_purchase_order_parts`
+
+Lets a repair order be built before its parts are on hand: add a purchase order's lines
+to an existing repair order's Parts in one click, once that purchase order exists (e.g.
+from a NAPA/EDI PDF import).
+
+### [Repair Service Sale Order Sync](repair_service_so_sync.md)
+
+`repair_service_so_sync`
+
+OCA `repair_service` pushes service (labor) lines to the sale order only at "Create
+Quotation" time — services added, changed, or removed on the repair order **afterwards**
+never reach the customer-facing quotation.
+
+### [Repair Stages](repair_stage.md)
+
+`repair_stage`
+
+Configurable kanban stages for repair orders, the same way Project, CRM and Maintenance
+have stages. Each stage belongs to one core repair status (`state`); several stages can
+share a status. The core workflow keeps running off `state` alone, so stock
+reservations, parts availability and the Confirm / Start / End buttons behave exactly as
+before.
+
+### [Repair Timesheet Time Control](repair_timesheet_time_control.md)
+
+`repair_timesheet_time_control`
+
+Glue between OCA's `repair_timesheet` (which links timesheet lines to a repair order)
+and `project_timesheet_time_control` (which provides the start/stop timer). Neither
+knows about the other: the timer ships wired to projects and tasks only, and the repair
+order's Timesheets tab is manual entry. This module puts **Start Timer / Stop Timer** on
+the repair order itself.
+
+<!-- prettier-ignore-end -->
+
+<!-- odoo-nix:end addons -->
 
 ## Branches
 
