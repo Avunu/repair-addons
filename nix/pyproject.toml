@@ -198,3 +198,7 @@ profile = "github:Avunu/odoo-standards-profile/release"
 
 [tool.odoo-nix.icons]
 src-icon = "assets/icons/repair-addons.png"
+
+[tool.odoo-nix.readme]
+title = "Avunu repair addons"
+tagline = "Stages, vehicles, labor and purchasing for Odoo repair orders"
